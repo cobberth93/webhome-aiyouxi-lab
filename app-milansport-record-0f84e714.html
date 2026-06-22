@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>米兰体育 · 故事从这里开始</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fbe9d7 0%, #f5d6c6 50%, #ebc8b4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      line-height: 1.6;
+      color: #2d2a26;
+    }
+
+    .card {
+      max-width: 820px;
+      width: 100%;
+      background-color: #fffdf9;
+      border-radius: 36px;
+      box-shadow: 0 20px 40px -12px rgba(140, 85, 55, 0.25), 0 8px 20px rgba(0, 0, 0, 0.04);
+      padding: 2.8rem 2.6rem;
+      transition: box-shadow 0.25s;
+      backdrop-filter: blur(2px);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      .card {
+        padding: 2rem 1.5rem;
+        border-radius: 28px;
+      }
+    }
+
+    /* 开场短句 —— 像故事引子 */
+    .story-pull {
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      color: #7b5e4c;
+      background: #f7ede5;
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1.6rem;
+      font-weight: 450;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 240, 0.8);
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 580;
+      letter-spacing: -0.02em;
+      color: #3b2e26;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    .sub-head {
+      font-size: 1.1rem;
+      color: #6b5543;
+      margin-bottom: 2rem;
+      border-left: 4px solid #dbb99a;
+      padding-left: 1rem;
+    }
+
+    .intro-text {
+      margin-bottom: 2.4rem;
+    }
+
+    .intro-text p {
+      margin-bottom: 1.2rem;
+    }
+
+    .intro-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 特点列表 —— 卡片式，微圆角 */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 2rem 0 2.6rem 0;
+    }
+
+    .feature-item {
+      flex: 1 1 160px;
+      background: #f9f2eb;
+      padding: 1.2rem 1rem;
+      border-radius: 28px;
+      box-shadow: inset 0 1px 3px rgba(255, 245, 235, 0.9), 0 2px 6px rgba(110, 70, 45, 0.06);
+      transition: background 0.2s;
+    }
+
+    .feature-item:hover {
+      background: #f2e6db;
+    }
+
+    .feature-item .emoji-badge {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-weight: 560;
+      color: #3f3229;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-item span {
+      font-size: 0.92rem;
+      color: #5e4d3e;
+    }
+
+    /* 温和的场景与提示，融入链接 */
+    .scene-block {
+      background: #f5ede6;
+      border-radius: 24px;
+      padding: 1.6rem 1.8rem;
+      margin: 1.8rem 0 2.2rem 0;
+    }
+
+    .scene-block p {
+      margin-bottom: 0.8rem;
+    }
+
+    .scene-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: #985f3f;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+      padding: 0.04rem 0.08rem;
+    }
+
+    a:hover {
+      border-bottom-color: #b57a5a;
+      color: #7a4d32;
+    }
+
+    /* 圆角按钮感链接 —— 当作温和的强调 */
+    .link-button {
+      display: inline-block;
+      background: #e3cbb9;
+      color: #3e2f24;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 510;
+      font-size: 1rem;
+      border: none;
+      box-shadow: 0 2px 6px rgba(140, 85, 50, 0.08);
+      transition: background 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      border-bottom: 0;
+      margin-top: 0.2rem;
+    }
+
+    .link-button:hover {
+      background: #dbbc9f;
+      box-shadow: 0 4px 10px rgba(130, 75, 40, 0.12);
+      border-bottom: 0;
+    }
+
+    .faq-mini {
+      margin-top: 2.4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid #e7d5c7;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+    }
+
+    .faq-mini summary {
+      font-weight: 500;
+      color: #4d3b2e;
+      padding: 0.4rem 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-mini summary::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 0.5rem;
+      color: #b48263;
+      transition: transform 0.2s;
+    }
+
+    .faq-mini details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .faq-mini details p {
+      margin-left: 1.2rem;
+      color: #5a4a3d;
+      font-size: 0.95rem;
+      padding: 0.3rem 0 0.5rem 0;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #6f6052;
+      text-align: center;
+      opacity: 0.8;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-note span {
+      display: inline-block;
+      background: #eddccc;
+      padding: 0 1rem;
+      border-radius: 40px;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="story-pull">✦ 一句引子 · 一次浏览</div>
+    <h1>找到米兰体育，只需一个直觉</h1>
+    <div class="sub-head">当你输入这个地址，其实已经问出了那个问题：<br>“这里能帮我做什么？”</div>
+
+    <div class="intro-text">
+      <p>你点开一个网站，头几秒里总在判断一件事：<strong>它是不是我要找的那个地方</strong>。页面是否清晰，功能是否直接，信息是否诚实——这些印象几乎瞬间形成。<a href="https://app-milansport.com">米兰体育</a>的首页没有花哨的欢迎屏，也没有浮夸的标语拦路，它更像一个整理好的桌面：你扫一眼，就知道下一步往哪儿走。</p>
+      <p>从配色到字间距，从按钮到卡片，整个结构都朝着一个方向努力——让“浏览”变成“了解”，再变成“认可”。这不是一个需要费力学习怎么用的地方，而是一个你来了，就自然知道怎么继续的地方。</p>
+    </div>
+
+    <!-- 特点列表 -->
+    <div class="feature-grid">
+      <div class="feature-item">
+        <span class="emoji-badge">🧭</span>
+        <strong>一目了然</strong>
+        <span>核心分类、入口、动作都放在目光最先落下的位置，不用来回寻找。</span>
+      </div>
+      <div class="feature-item">
+        <span class="emoji-badge">📄</span>
+        <strong>信息克制</strong>
+        <span>不堆砌文字，每段话都有目的；排版留白充足，阅读负担轻。</span>
+      </div>
+      <div class="feature-item">
+        <span class="emoji-badge">🎯</span>
+        <strong>指向明确</strong>
+        <span>每个链接、按钮都清楚告知去向，减少犹豫和误点。</span>
+      </div>
+      <div class="feature-item">
+        <span class="emoji-badge">🔄</span>
+        <strong>一致体验</strong>
+        <span>从标题到脚注，语气和视觉风格统一，没有突兀的跳脱感。</span>
+      </div>
+    </div>
+
+    <!-- 场景融入 + 链接自然嵌入 -->
+    <div class="scene-block">
+      <p><strong>你可能会这样用到它：</strong> 想找一个可靠的信息入口，打开网站后先扫一遍导航，确认分类是否覆盖了自己关心的内容。接着点进某个栏目，看到简洁的卡片与说明——这时你心里已经有了判断：“嗯，这里整理得挺清楚，可以继续看看。” 整个过程不到二十秒，但信任感已经慢慢建立起来。</p>
+      <p>如果你愿意多停留一会儿，会发现许多小细节——比如提示信息的语气、列表的间距、链接的圆角样式——都在传递同一件事：<a href="https://app-milansport.com">米兰体育</a>希望你的每一次点击都踏实、有预期。</p>
+      <p style="margin-top: 1rem;"><a href="https://app-milansport.com" class="link-button">米兰体育</a> <span style="font-size: 0.9rem; color: #6b5543; margin-left: 0.6rem;">—— 一个值得你花十秒认识的地方</span></p>
+    </div>
+
+    <!-- FAQ 摘要，保持温和 -->
+    <div class="faq-mini">
+      <details>
+        <summary>米兰体育是什么样的网站？</summary>
+        <p>它是一个以体育信息和相关内容为主的平台，页面设计侧重清晰与易用，帮助访问者快速找到自己感兴趣的板块。</p>
+      </details>
+      <details>
+        <summary>我需要注册或登录才能浏览吗？</summary>
+        <p>大部分内容可以直接浏览，无需注册。部分互动或个性化功能可能根据版块有所不同，具体请以页面提示为准。</p>
+      </details>
+      <details>
+        <summary>网站的信息更新及时吗？</summary>
+        <p>内容维护团队会按常规节奏进行更新，尽力保证信息的时效性。你也可以通过站内导航关注你感兴趣的领域。</p>
+      </details>
+    </div>
+
+    <div class="footer-note">
+      <span>故事继续 · 欢迎你来验证</span>
+    </div>
+  </div>
+</body>
+</html>
